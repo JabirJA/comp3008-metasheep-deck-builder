@@ -36,6 +36,7 @@ export function gridHtml(s) {
         <p class="cmeta">${color.label} · ${c.type}</p>
         <div class="ctl">
           <span class="count ${n >= MAX_COPIES ? 'max' : ''}">${n}/${MAX_COPIES}</span>
+          <button type="button" data-action="add-max" data-board="main" data-id="${c.id}" data-fid="max-main-${c.id}" aria-label="Add up to ${MAX_COPIES} copies of ${esc(c.name)} to Main Deck">+${MAX_COPIES} Main</button>
           <button type="button" data-action="add" data-board="main" data-id="${c.id}" data-fid="add-main-${c.id}" aria-label="Add ${esc(c.name)} to Main Deck">+ Main</button>
           <button type="button" data-action="add" data-board="side" data-id="${c.id}" data-fid="add-side-${c.id}" aria-label="Add ${esc(c.name)} to Sideboard">+ Side</button>
         </div>

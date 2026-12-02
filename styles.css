@@ -43,7 +43,7 @@ nav { display: flex; gap: 8px; }
 .card:active { cursor: grabbing; }
 .art { height: 96px; border-radius: 8px; background: var(--c); display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 1.4rem; }
 .card h3 { margin: 8px 0 0; font-size: .95rem; } .cmeta { margin: 2px 0 6px; color: var(--muted); font-size: .8rem; }
-.ctl { display: flex; align-items: center; gap: 6px; }
+.ctl { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 .ctl button, .row button { border: 1px solid var(--primary); background: #fff; color: var(--primary); border-radius: 6px; padding: 3px 8px; font-size: .8rem; font-weight: 600; }
 .count { margin-right: auto; font-size: .85rem; color: var(--muted); } .count.max { color: var(--err); font-weight: 600; }
 .empty { color: var(--muted); padding: 20px; }

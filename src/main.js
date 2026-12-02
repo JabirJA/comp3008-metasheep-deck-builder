@@ -5,7 +5,7 @@ import { decksHtml } from './ui/decksView.js';
 import { filtersHtml, gridHtml, metaHtml } from './ui/libraryView.js';
 import { modalHtml } from './ui/modals.js';
 import { toastHtml } from './ui/toast.js';
-import { total } from './rules.js';
+import { MAX_COPIES, total } from './rules.js';
 
 const $ = (selector) => document.querySelector(selector);
 let lastToastId = 0;
@@ -33,6 +33,7 @@ function render(s) {
 
 const actions = {
   add: (d) => store.addCard(d.id, d.board),
+  'add-max': (d) => store.addCopies(d.id, d.board, MAX_COPIES),
   remove: (d) => store.removeCard(d.id, d.board),
   filter: (d) => store.toggleFilter(d.kind, d.v),
   'clear-filters': () => {

@@ -6,6 +6,6 @@
   "description": "COMP 3008 A4: functional vertical slice of the redesigned MetaSheep deck builder",
   "scripts": {
     "start": "python3 -m http.server 8000",
-    "test": "node tests/rules.test.js"
+    "test": "node tests/rules.test.js && node tests/store.test.js"
   }
 }

@@ -9,6 +9,7 @@ let state = {
   filters: { colors: [], types: [], query: '' },
   user: null,
   view: 'builder',
+  savePending: false,
   modal: null,
   toast: null,
 };
@@ -56,13 +57,16 @@ export function visibleCards() {
   );
 }
 
-export function addCard(id, board) {
+export function addCopies(id, board, n) {
   const card = cardById(id);
-  const error = rules.addError(state, id, board, card.name);
-  if (error) return toast('error', error);
-  set({ [board]: { ...state[board], [id]: (state[board][id] || 0) + 1 } });
-  toast('success', `${card.name} added to ${rules.BOARD_LABEL[board]} (${rules.total(state[board])}/${rules.BOARD_LIMIT[board]})`);
+  const room = Math.min(n, rules.MAX_COPIES - rules.copies(state, id), rules.BOARD_LIMIT[board] - rules.total(state[board]));
+  if (room < 1) return toast('error', rules.addError(state, id, board, card.name));
+  set({ [board]: { ...state[board], [id]: (state[board][id] || 0) + room } });
+  const count = room > 1 ? `${room} × ` : '';
+  toast('success', `${count}${card.name} added to ${rules.BOARD_LABEL[board]} (${rules.total(state[board])}/${rules.BOARD_LIMIT[board]})`);
 }
+
+export const addCard = (id, board) => addCopies(id, board, 1);
 
 export function removeCard(id, board) {
   const next = { ...state[board] };
@@ -87,7 +91,7 @@ export function beginSave() {
   if (!rules.isLegal(state)) return toast('error', `Your deck isn't legal yet: Mainboard ${rules.total(state.main)}/${rules.MAIN_SIZE}.`);
   if (state.user) return set({ modal: { type: 'save', name: 'My Deck' } });
   decks.holdDeck(state);
-  set({ modal: { type: 'prompt' } });
+  set({ modal: { type: 'prompt' }, savePending: true });
 }
 
 export function openAuth(tab = 'signin') {
@@ -96,10 +100,10 @@ export function openAuth(tab = 'signin') {
 }
 
 export const setAuthTab = (tab) => set({ modal: { ...state.modal, tab, error: null } });
-export const closeModal = () => set({ modal: null });
+export const closeModal = () => set({ modal: null, savePending: false });
 
 export function cancelAuth() {
-  set({ modal: null });
+  set({ modal: null, savePending: false });
   if (decks.getHeld()) toast('info', 'Your deck is still held. Press Save Deck to try again.');
 }
 
@@ -107,8 +111,9 @@ export function submitAuth(tab, email, password) {
   try {
     const user = tab === 'create' ? auth.createAccount(email.trim(), password) : auth.signIn(email.trim(), password);
     decks.clearHeld();
-    set({ user, modal: null });
-    toast('success', `Welcome, ${user.email}. Your deck is intact (${summary()}). Press Save Deck to finish.`);
+    const finishSave = state.savePending && rules.isLegal(state);
+    set({ user, modal: finishSave ? { type: 'save', name: 'My Deck' } : null, savePending: false });
+    toast('success', finishSave ? `Signed in as ${user.email}. Name your deck to finish saving.` : `Welcome, ${user.email}. Your deck is intact (${summary()}).`);
   } catch (err) {
     set({ modal: { ...state.modal, error: err.message } });
   }

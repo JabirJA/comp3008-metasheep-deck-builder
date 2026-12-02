@@ -20,11 +20,11 @@ No Python? With Node installed, run `npx serve` instead and open the address it 
 
 The page opens on the builder, signed out, with both panels empty. Task:
 
-1. Drag **Dom Trooper** into the Main Deck (or press **+ Main**), and **Re-GZ** into the Sideboard.
+1. Drag **Dom Trooper** into the Main Deck (or press **+ Main**, or **+4 Main** to add up to four copies at once), and **Re-GZ** into the Sideboard.
 2. Press **Demo: fill main deck to 50** (or keep adding cards) until the chip says **Deck is legal**.
 3. Press **Save Deck**. You are asked to sign in; your deck is held.
 4. Sign in with the demo account `student@carleton.ca` / `demo1234` (or create an account).
-5. Press **Save Deck** again, name the deck, and press **Save**.
+5. The save dialog opens automatically after you sign in. Name the deck and press **Save**.
 
 6. Open the **My Decks** tab to see your saved deck. **Load** opens it in the builder, **Delete** removes it.
 
